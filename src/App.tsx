@@ -3,6 +3,7 @@ import { View, Text, StyleSheet, StatusBar } from 'react-native';
 import { User, Gender } from './shared/types';
 import Button from './shared/components/Button';
 
+// Main application component
 const App = () => {
   const [count, setCount] = useState(0);
   const [loading, setLoading] = useState(false);
