@@ -1,5 +1,6 @@
+// src/navigation/types.ts
 import { NavigatorScreenParams } from '@react-navigation/native';
-
+// Define the types for the root stack navigator
 export type RootStackParamList = {
   Auth: NavigatorScreenParams<AuthStackParamList>;
   Main: NavigatorScreenParams<MainTabParamList>;
@@ -7,12 +8,13 @@ export type RootStackParamList = {
   ProfileDetail: { userId: string; isAnonymous?: boolean };
 };
 
+// Define the types for the authentication stack navigator
 export type AuthStackParamList = {
   Login: undefined;
   Register: undefined;
   verifyEmail: { email: string };
 };
-
+// Define the types for the main tab navigator
 export type MainTabParamList = {
   Discovery: undefined;
   MyCrushes: undefined;
