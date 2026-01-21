@@ -112,7 +112,7 @@ const MainTabs = () => (
 
 // Navigateur principal
 const AppNavigator = () => {
-  const isAuthenticated = false; // Temporaire - on changera plus tard
+  const isAuthenticated = true; // Temporaire - on changera plus tard
 
   return (
     <NavigationContainer>
