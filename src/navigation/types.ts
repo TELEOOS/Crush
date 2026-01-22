@@ -4,7 +4,7 @@ import { NavigatorScreenParams } from '@react-navigation/native';
 export type RootStackParamList = {
   Auth: NavigatorScreenParams<AuthStackParamList>;
   Main: NavigatorScreenParams<MainTabParamList>;
-  MatchModal: { userId: string };
+  MatchModal: { matchId: string };
   ProfileDetail: { userId: string; isAnonymous?: boolean };
 };
 
@@ -12,7 +12,7 @@ export type RootStackParamList = {
 export type AuthStackParamList = {
   Login: undefined;
   Register: undefined;
-  verifyEmail: { email: string };
+  VerifyEmail: { email: string };
 };
 // Define the types for the main tab navigator
 export type MainTabParamList = {
