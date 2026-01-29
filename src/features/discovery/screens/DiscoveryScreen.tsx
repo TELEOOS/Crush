@@ -53,6 +53,30 @@ const mockUsers: DiscoveryUser[] = [
     alreadyCrushed: false,
     distance: 8.9,
   },
+  {
+    id: '5',
+    name: 'Guindo',
+    email: 'guindo@example.com',
+    age: 26,
+    gender: 'male',
+    avatarUrl: 'https://randomuser.me/api/portraits/men/75.jpg',
+    bio: 'Developpeur informatique',
+    compatibilityScore: 80,
+    alreadyCrushed: true,
+    distance: 85,
+  },
+  {
+    id: '6',
+    name: 'Van',
+    email: 'van@example.com',
+    age: 49,
+    gender: 'male',
+    avatarUrl: 'https://randomuser.me/api/portraits/men/95.jpg',
+    bio: 'Professeur de mathématiques',
+    compatibilityScore: 33,
+    alreadyCrushed: false,
+    distance: 4,
+  },
 ];
 
 const DiscoveryScreen = () => {

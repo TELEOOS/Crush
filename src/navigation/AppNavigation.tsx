@@ -2,27 +2,32 @@ import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { View, Text } from 'react-native';
 import DiscoveryScreen from '../features/discovery/screens/DiscoveryScreen';
-import { Icon } from '@tabler/icons-react-native';
+import {
+  IconCompass,
+  IconHeart,
+  IconUserHeart,
+  IconUser,
+} from '@tabler/icons-react-native';
+
+// Import des écrans d'authentification
+import LoginScreen from '../features/auth/screens/LoginScreen';
+
+import { View, Text, ActivityIndicator } from 'react-native';
 // Import des types
 import type {
   RootStackParamList,
   MainTabParamList,
   AuthStackParamList,
 } from './types';
+// //Importing stores
+import { useAuthStore } from '../stores';
+
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 const Tab = createBottomTabNavigator<MainTabParamList>();
 const AuthStack = createNativeStackNavigator<AuthStackParamList>();
-
-// // Écrans temporaires
-// const DiscoveryScreen = () => (
-//   <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-//     <Text>Découverte 🔍</Text>
-//   </View>
-// );
 
 const MyCrushesScreen = () => (
   <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
@@ -39,12 +44,6 @@ const MatchesScreen = () => (
 const ProfileScreen = () => (
   <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
     <Text>Profil 👤</Text>
-  </View>
-);
-
-const LoginScreen = () => (
-  <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-    <Text>Connexion 🔐</Text>
   </View>
 );
 
@@ -77,7 +76,7 @@ const MainTabs = () => (
       component={DiscoveryScreen}
       options={{
         tabBarIcon: ({ color, size }) => (
-          <Icon name="magnify" size={size} color={color} />
+          <IconCompass size={size} color={color} />
         ),
       }}
     />
@@ -86,7 +85,7 @@ const MainTabs = () => (
       component={MyCrushesScreen}
       options={{
         tabBarIcon: ({ color, size }) => (
-          <Icon name="heart-outline" size={size} color={color} />
+          <IconHeart size={size} color={color} />
         ),
       }}
     />
@@ -95,7 +94,7 @@ const MainTabs = () => (
       component={MatchesScreen}
       options={{
         tabBarIcon: ({ color, size }) => (
-          <Icon name="fire" size={size} color={color} />
+          <IconUserHeart size={size} color={color} />
         ),
       }}
     />
@@ -103,9 +102,7 @@ const MainTabs = () => (
       name="Profile"
       component={ProfileScreen}
       options={{
-        tabBarIcon: ({ color, size }) => (
-          <Icon name="account-outline" size={size} color={color} />
-        ),
+        tabBarIcon: ({ color, size }) => <IconUser size={size} color={color} />,
       }}
     />
   </Tab.Navigator>
@@ -113,8 +110,15 @@ const MainTabs = () => (
 
 // Navigateur principal
 const AppNavigator = () => {
-  const isAuthenticated = true; // Temporaire - on changera plus tard
-
+  const { isAuthenticated, loading } = useAuthStore(); // Temporaire - on changera plus tard
+  if (loading) {
+    return (
+      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+        <ActivityIndicator size="large" color="#FF4757" />
+        <Text style={{ marginTop: 10 }}>Chargement...</Text>
+      </View>
+    );
+  }
   return (
     <SafeAreaProvider>
       <NavigationContainer>
